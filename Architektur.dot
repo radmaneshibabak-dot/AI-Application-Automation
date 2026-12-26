@@ -1,0 +1,28 @@
+digraph Workflow {
+graph [bgcolor="#F7FAFC",pad=0.36,nodesep=.38,ranksep=.42,rankdir=TB]
+node [fontname="DejaVu Sans", fontsize=13, shape=box, style="filled,rounded",fillcolor="white",color="#B7CCD9",fontcolor="#15304B",margin=".22,.14"]
+edge [fontname="DejaVu Sans",fontsize=11,color="#55718B",fontcolor="#294763",arrowsize=.72,penwidth=1.35]
+run[label="Auftrag in ChatGPT\nModus und Umfang prüfen",fillcolor="#163657",fontcolor="white"]
+search[label="01   Stellensuche\nQuelle und Historie prüfen"]
+match[label="02   Matching\nMuss-Kriterien und Score"]
+docs[label="03   Unterlagen\nPDF-Paket und Qualitätsprüfung"]
+gate[label="04   Versandprüfung\nFreigabe, Version und Kanal",fillcolor="#D2F2EB",color="#26897D"]
+db[label="Google Sheets\nStatus und Ereignisse",fillcolor="#E4EFFA"]
+drive[label="Google Drive\nProfil, Regeln und Nachweise",fillcolor="#E4EFFA"]
+hold[label="Pause oder Abschluss\nOffene Punkte dokumentieren",fillcolor="#FCEACF",color="#DBA557"]
+send[label="Portal oder Gmail\nEingang bzw. Versand prüfen",fillcolor="#12685D",fontcolor="white"]
+report[label="Tages- und Wochenbericht\nNur lesender Zugriff",fillcolor="#E4EFFA"]
+run[group=c];search[group=c];match[group=c];docs[group=c];gate[group=c];send[group=c];hold[group=r];drive[group=l];db[group=r];report[group=r]
+run->search->match->docs->gate
+gate->send[label="  autorisiert"]
+gate:e->hold:s[constraint=false,label="  gesperrt"]
+match->hold[label="  Klärung nötig",constraint=false]
+drive->match[style=dashed]
+drive->docs[style=dashed]
+gate->db[dir=both,style=dashed]
+docs->db[style=dashed]
+db->report[style=dashed]
+{rank=same;drive;match;hold;drive->match->hold[style=invis,weight=99]}
+{rank=same;gate;db;gate->db[style=invis,weight=99]}
+{rank=same;send;report}
+}
